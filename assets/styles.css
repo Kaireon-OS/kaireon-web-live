@@ -1,0 +1,372 @@
+/* Kaireon Property Group. Brand colours and font from BRAND_IDENTITY.pdf.
+   One flat page colour, two strengths of text, thin lines, much empty space.
+   Every colour, text size and distance comes from the tokens in :root. `npm run check:tokens` guards that. */
+@font-face {
+  font-family: Montserrat;
+  src: url(fonts/montserrat-latin-wght-normal.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  /* Colours: five, no more. */
+  --page: #0F2E32;     /* the page, top to bottom; and the text on the orange button */
+  --surface: #063034;  /* fields and notices */
+  --text: #FFFFFF;
+  --orange: #F18918;   /* the one action, and the marks of a draft */
+  --accent: #69B7C1;   /* links, phase numbers, the focus ring: 6.3:1 on the page */
+  /* The same colours at a fixed strength. */
+  --muted: color-mix(in srgb, var(--text) 65%, var(--page));          /* second-level text: 6.9:1 on the page */
+  --line: color-mix(in srgb, var(--text) 14%, transparent);           /* thin lines between parts */
+  --field-line: color-mix(in srgb, var(--text) 40%, var(--surface));  /* the edge of a field: 3.5:1 */
+  --mark: color-mix(in srgb, var(--orange) 25%, transparent);         /* background of a blank */
+  --orange-strong: color-mix(in srgb, var(--orange) 85%, var(--text)); /* button under the pointer */
+  --scrim: color-mix(in srgb, var(--page) 65%, transparent);        /* over a photo behind text: white text keeps 4.7:1 on a white pixel */
+  --faint: color-mix(in srgb, var(--text) 6%, transparent);         /* the large wordmark in the footer */
+
+  /* Capitals in the menu and on buttons. Now off. To turn them on: uppercase and .12em. This is the one place. */
+  --caps: none; --caps-spacing: normal;
+
+  /* Text sizes: five. */
+  --text-14: 14px;
+  --text-16: 16px;
+  --text-24: 24px;
+  --text-40: 40px;
+  --text-64: 64px;
+
+  /* Distances. */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --space-128: 128px;
+  --gutter: clamp(16px, 5vw, 64px); /* the page margin left and right: the one distance that moves with the screen */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: Montserrat, Arial, sans-serif;
+  font-weight: 400;
+  font-size: var(--text-16);
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--page);
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+a, .btn, input, select, textarea { transition: color .15s, background-color .15s, border-color .15s; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 var(--gutter); }
+.wrap.narrow { max-width: 860px; }
+
+/* Text: hierarchy by size and by two strengths. */
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { overflow-wrap: break-word; text-wrap: balance; }
+h1 { font-size: var(--text-40); font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; max-width: 16em; margin-bottom: var(--space-24); }
+h2 { font-size: var(--text-24); font-weight: 500; line-height: 1.2; margin-bottom: var(--space-24); }
+h3, aside h2 { font-size: var(--text-16); font-weight: 600; margin-bottom: var(--space-4); }
+p { margin-bottom: var(--space-16); }
+.lede, .cols p, .rows p, .phases p, aside p { color: var(--muted); max-width: 40em; margin-bottom: 0; }
+.statement + .lede { margin-top: var(--space-24); }
+/* The statement: large text, the first sentence at full strength and the rest muted. */
+.statement { font-size: var(--text-24); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; color: var(--muted); max-width: 26em; }
+.statement h2, .statement p { display: inline; font: inherit; margin: 0; }
+.statement h2 { color: var(--text); }
+.link { display: inline-block; margin-top: var(--space-32); color: var(--accent); font-weight: 500; text-decoration: none; }
+.link:hover { text-decoration: underline; }
+
+/* The marks of a draft. Orange on purpose. */
+.ph { background: var(--mark); border-bottom: 1px dashed var(--orange); padding: 0 var(--space-4); }
+.notice { display: none; background: var(--surface); border-left: 4px solid var(--orange); padding: var(--space-16); }
+.notice.shown { display: block; }
+.notice .ph { background: none; border: 0; padding: 0; }
+.draft { margin: 0; padding: var(--space-4) var(--gutter); background: var(--orange); color: var(--page); font-size: var(--text-14); font-weight: 600; text-align: center; }
+
+/* The one action: a small filled pill. */
+.btn {
+  display: inline-block; background: var(--orange); color: var(--page); border: 1px solid var(--orange); border-radius: 999px;
+  font: inherit; font-size: var(--text-14); font-weight: 600; line-height: 20px; text-decoration: none; text-transform: var(--caps); letter-spacing: var(--caps-spacing);
+  padding: var(--space-8) var(--space-16); cursor: pointer;
+}
+.btn:hover { background: var(--orange-strong); border-color: var(--orange-strong); }
+.lede + .btn { margin-top: var(--space-32); }
+
+/* Header: one row with a thin line under it. The contact entry is a pill with a line, not filled. */
+.site-head { border-bottom: 1px solid var(--line); }
+.site-head .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-8) var(--space-16); padding-top: var(--space-16); padding-bottom: var(--space-16); }
+.logo img, img.logo { height: 40px; width: auto; }
+.site-head .logo { flex: none; }
+.site-head nav { display: flex; align-items: center; gap: var(--space-32); }
+.site-head nav a { font-size: var(--text-14); color: var(--muted); text-decoration: none; white-space: nowrap; text-transform: var(--caps); letter-spacing: var(--caps-spacing); }
+.site-head nav a:hover, .site-head nav a[aria-current] { color: var(--text); }
+.site-head nav a.btn { background: none; color: var(--text); }
+.site-head nav a.btn:hover { background: var(--orange); color: var(--page); }
+.site-head nav a:not(.btn) { padding-top: var(--space-8); padding-bottom: var(--space-8); }
+/* Home: the header lies over the hero photo, so the photo starts right under the draft bar. It is not sticky:
+   it leaves with the hero. White text on the hero's scrim: 4.7:1 even on a white pixel. */
+.site-head.over { position: absolute; left: 0; right: 0; z-index: 1; }
+.site-head.over nav a { color: var(--text); }
+
+/* Sections: the same distance above each one. */
+.section { padding-top: var(--space-64); }
+main { padding-bottom: var(--space-64); }
+/* A photo that fills its box. clip, not hidden: hidden would make the box its own scroll box for the photo drift.
+   The photo lies on top of its box, so that a taller photo (see the movement below) cannot make the box taller. */
+.media { position: relative; overflow: clip; }
+.photo { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo-mark { position: absolute; z-index: 1; top: var(--space-16); left: var(--space-16); background: var(--page); border-radius: 6px; padding: var(--space-4) var(--space-8); font-size: var(--text-14); }
+
+/* Photo behind text: the home page (Redmer, 2026-11-16, landing v2) and the first block of the other pages, the cover
+   (Redmer, 2026-11-24: "use more of the images for example for a background"). Always under the flat scrim. */
+.hero, .band, .cover { position: relative; isolation: isolate; overflow: clip; }
+.hero > .media, .band > .media, .cover > .media { position: absolute; inset: 0; z-index: -1; }
+.hero .media::after, .band .media::after, .cover .media::after { content: ''; position: absolute; inset: 0; background: var(--scrim); }
+.hero { min-height: 88svh; display: grid; place-items: center; text-align: center; }
+.hero .wrap { padding-top: var(--space-96); padding-bottom: var(--space-96); }
+.hero h1, .hero .lede { margin-left: auto; margin-right: auto; }
+.hero .lede, .band .cols p, .cover .lede { color: var(--text); }
+.cover { min-height: 100svh; display: grid; align-items: center; }
+/* The header lies over the cover, so the text keeps a distance below it. */
+.cover .wrap { width: 100%; padding-top: var(--space-128); padding-bottom: var(--space-64); }
+/* Over ons: a grid of team cards. The photo block is a neutral surface with a blank until a real portrait comes. */
+.team { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-32) var(--space-24); grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); }
+.portrait { aspect-ratio: 1; background: var(--surface); border-radius: 12px; display: grid; place-items: center; margin-bottom: var(--space-16); font-size: var(--text-64); font-weight: 500; color: var(--accent); }
+/* A long role breaks inside a narrow card: at its soft hyphen ("Aankoop-begeleiding" in content/nl.mjs), else anywhere. */
+.member p { color: var(--muted); margin: 0; hyphens: manual; overflow-wrap: break-word; }
+.member .role { color: var(--text); margin-bottom: var(--space-4); }
+.story { display: grid; gap: var(--space-48); align-items: start; margin-top: var(--space-32); }
+.story:first-child { margin-top: 0; }
+.story .rows { grid-template-columns: 1fr; }
+/* Three photos on a 12 x 12 grid, a little turned, each on top of the one before. */
+.collage { display: grid; grid-template: repeat(12, 1fr) / repeat(12, 1fr); aspect-ratio: 1; width: 100%; max-width: 560px; justify-self: end; }
+.collage .media { border-radius: 8px; }
+.collage .media:nth-child(1) { grid-area: 1 / 1 / 9 / 6; rotate: -4deg; }
+.collage .media:nth-child(2) { grid-area: 3 / 5 / 12 / 10; rotate: 3deg; }
+.collage .media:nth-child(3) { grid-area: 6 / 8 / 13 / 13; rotate: -2deg; }
+.band { margin-top: var(--space-64); }
+.band .wrap { padding-top: var(--space-96); padding-bottom: var(--space-96); }
+.band h3 { font-size: var(--text-24); font-weight: 500; }
+
+/* A row of plain columns. Thin lines part them: above each on a phone, between them on a wide screen. */
+.cols { display: grid; gap: var(--space-24); margin-top: var(--space-48); }
+.cols:first-child { margin-top: 0; }
+.cols > div { border-top: 1px solid var(--line); padding-top: var(--space-16); }
+
+.cols .link { margin-top: var(--space-16); }
+
+/* A list of rows: each row is a card on the surface colour (Redmer, 2026-11-24: "make the text areas more visual"). */
+.rows { display: grid; gap: var(--space-16); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.rows > div { display: grid; align-content: start; gap: var(--space-8); background: var(--surface); border-radius: 12px; padding: var(--space-24); }
+.rows h3 { margin-bottom: 0; }
+/* Steps: the number stands large above the title, in the accent colour. */
+.steps > div { border-top: 2px solid var(--accent); }
+.steps .n { display: block; font-size: var(--text-40); font-weight: 500; line-height: 1; color: var(--accent); margin-bottom: var(--space-16); }
+/* One wide photo between the sections. */
+/* The other background: every second kind of section, so the page has a rhythm (Redmer, 2026-11-24, on
+   docs/inventory.md: "more visually interesting"). On it, a card takes the page colour. */
+.alt { background: var(--surface); padding-bottom: var(--space-64); margin-top: var(--space-64); }
+.alt .rows > div { background: var(--page); }
+/* A drawing of three units seen from above (Ontwikkelen): daylight in the accent colour, the rest of the unit dark.
+   Side by side on a wide screen, one under the other on a phone, so the words in the drawing stay readable. */
+.diagram { display: grid; gap: var(--space-32); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin: var(--space-32) 0; }
+.diagram > div { background: var(--surface); border-radius: 12px; padding: var(--space-24); }
+.diagram svg { display: block; width: 100%; max-width: 360px; height: auto; margin: var(--space-16) auto; }
+.diagram .unit { fill: var(--page); stroke: var(--line); stroke-width: 2; }
+.diagram .light { fill: var(--accent); fill-opacity: .35; }
+.diagram .facade { stroke: var(--accent); stroke-width: 6; }
+.diagram .verdict { font-size: var(--text-24); font-weight: 500; margin: 0; }
+.diagram p { color: var(--muted); margin: 0; }
+.diagram p.verdict { color: var(--text); }
+.diagram p.verdict.good { color: var(--accent); }
+.diagram .patio { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 6; }
+/* A single drawing with its caption (Redmer, 2026-11-25: "if they are possible on more things do it"). The same shapes
+   as the daylight drawing: the accent colour is ours and light, the surface is the frame, faint white is your own money. */
+.drawing { background: var(--surface); border-radius: 12px; padding: var(--space-16) var(--space-8); margin: var(--space-32) 0; }
+.alt .drawing { background: var(--page); }
+.drawing svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto var(--space-16); }
+.drawing figcaption { color: var(--muted); max-width: 40em; margin: 0 auto; text-align: center; }
+.drawing text, .diagram text { fill: var(--text); font-size: var(--text-14); font-family: inherit; }
+.drawing text.strong { font-weight: 600; }
+.drawing .box { fill: var(--page); stroke: var(--line); stroke-width: 2; }
+.alt .drawing .box { fill: var(--surface); }
+.drawing .box.ours, .drawing .link.ours { stroke: var(--accent); }
+.drawing .link { stroke: var(--line); stroke-width: 2; }
+.drawing .to { stroke: var(--line); stroke-width: 2; stroke-dasharray: 4 4; }
+.drawing .bank { fill: var(--accent); fill-opacity: .35; }
+.drawing .own, .drawing .ground { fill: var(--text); fill-opacity: .1; }
+.drawing .unit { fill: var(--accent); fill-opacity: .35; stroke: var(--accent); stroke-width: 2; }
+.drawing .street { stroke: var(--text); stroke-width: 2; }
+.drawing .off { fill: var(--text); fill-opacity: .1; stroke: var(--line); stroke-width: 2; stroke-dasharray: 4 4; }
+.drawing .arrow { stroke: var(--accent); stroke-width: 3; }
+.drawing .head, .drawing .door { fill: var(--accent); }
+.drawing .cross { stroke: var(--text); stroke-width: 3; }
+.drawing .land { fill: var(--text); fill-opacity: .1; }
+.drawing .track { fill: var(--text); fill-opacity: .1; }
+.drawing .score { fill: var(--accent); }
+.drawing .sign { fill: none; stroke: var(--accent); stroke-width: 2; }
+.drawing .stop { fill: var(--page); stroke: var(--accent); stroke-width: 3; }
+.drawing .decide { fill: var(--accent); }
+.drawing .coast { fill: none; stroke: var(--accent); stroke-width: 2; }
+.drawing .town { fill: var(--text); }
+.drawing .office { fill: var(--accent); stroke: var(--text); stroke-width: 2; }
+.drawing text.soft { fill: var(--muted); }
+.drawing .furn { fill: var(--accent); fill-opacity: .35; stroke: var(--accent); stroke-width: 2; }
+.drawing .furn.fold { stroke-dasharray: 4 4; }
+.drawing .wall { fill: none; stroke: var(--text); stroke-width: 4; }
+.drawing path.to { fill: none; }
+.drawing .walk { fill: none; stroke: var(--text); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+
+/* Line icons on cards and columns (Redmer, 2026-11-25: "for the information on the site should be more icons used"). */
+.icon { display: block; width: var(--space-32); height: var(--space-32); fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.cols .icon { margin-bottom: var(--space-16); }
+
+/* The questions: one panel each, closed until a click (Redmer, 2026-11-25). The mark turns from + to x. */
+.faq { grid-template-columns: 1fr; max-width: 52em; }
+.rows > details { background: var(--page); border-radius: 12px; }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-16); padding: var(--space-24); font-weight: 600; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; color: var(--accent); font-size: var(--text-24); font-weight: 400; line-height: 1; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq summary:hover { color: var(--accent); }
+.faq details p { padding: 0 var(--space-24) var(--space-24); }
+
+/* An action at the end of a section: a quiet line and the button. */
+.ask { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-16) var(--space-24); margin-top: var(--space-32); }
+.ask p { color: var(--muted); margin: 0; }
+.drawing text.region { fill: var(--accent); font-weight: 600; }
+.drawing.map svg { max-width: 380px; }
+/* A comparison: the row titles left, then one column per side; the last column is ours, in white. */
+.compare { width: 100%; border-collapse: collapse; }
+.compare th, .compare td { text-align: left; vertical-align: top; padding: var(--space-16) var(--space-16) var(--space-16) 0; border-top: 1px solid var(--line); }
+.compare thead th { border-top: 0; font-size: var(--text-24); font-weight: 500; }
+.compare thead th:last-child { color: var(--accent); }
+.compare tbody th { font-weight: 500; }
+.compare td { color: var(--muted); }
+.compare td:last-child { color: var(--text); }
+.lede + .rows { margin-top: var(--space-32); }
+
+/* The three phases: a large number, the phase, one line, then its steps as small icon cards. */
+.phases, .phase ul { list-style: none; margin: 0; padding: 0; }
+.phase { display: grid; grid-template-columns: 64px 1fr; align-items: baseline; border-top: 1px solid var(--line); padding: var(--space-32) 0; }
+.phases .n { color: var(--accent); font-weight: 500; font-size: var(--text-40); line-height: 1; }
+.phase ul { display: grid; gap: var(--space-24); grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); margin-top: var(--space-24); }
+.phase h3 { font-size: var(--text-24); }
+.phase ul li { display: grid; align-content: start; gap: var(--space-8); }
+.phase h4 { margin: 0; font-size: var(--text-16); font-weight: 500; }
+.phase ul p { font-size: var(--text-14); }
+
+/* Contact form */
+.contact { display: grid; gap: var(--space-64); }
+form { display: grid; gap: var(--space-24); }
+/* A label is a column: its field sits at the bottom, so that fields in one row stay level when a label takes two lines. */
+label { display: flex; flex-direction: column; justify-content: space-between; font-size: var(--text-14); color: var(--muted); }
+input, select, textarea {
+  display: block; width: 100%; min-height: 44px; margin-top: var(--space-8);
+  font: inherit; font-size: var(--text-16); color: var(--text);
+  background: var(--surface); border: 1px solid var(--field-line); border-radius: 6px; padding: var(--space-8) var(--space-16);
+}
+/* The arrow of a choice list: two lines of the label, no picture. An old browser shows its own arrow. */
+@supports selector(:has(a)) {
+  select { appearance: none; padding-right: var(--space-48); }
+  label:has(select) { position: relative; }
+  label:has(select)::after {
+    content: ''; position: absolute; right: 20px; bottom: 19px; width: 8px; height: 8px;
+    border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); pointer-events: none;
+  }
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+label.check { flex-direction: row; justify-content: flex-start; gap: var(--space-16); align-items: flex-start; font-size: var(--text-16); color: var(--text); }
+label.check input { width: 20px; height: 20px; min-height: 0; margin: var(--space-4) 0 0; flex: none; accent-color: var(--accent); }
+/* The parts of the intake. A part adds no box of its own: its fields sit in the grid of the form, like the others.
+   Its title is for screen readers only. The towns are the one part with a box: a wide row of tick boxes. */
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: contents; }
+fieldset[hidden] { display: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; }
+.towns { display: grid; gap: var(--space-16); }
+legend { padding: 0; font-size: var(--text-14); color: var(--muted); }
+fieldset p { font-size: var(--text-14); color: var(--text); margin-bottom: 0; }
+/* Tick boxes as small pills, many to a row. */
+.choices { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-8); }
+.choices label { flex-direction: row; align-items: center; gap: var(--space-8); color: var(--text); border: 1px solid var(--field-line); border-radius: 999px; padding: var(--space-4) var(--space-16); cursor: pointer; }
+.choices input { width: 16px; height: 16px; min-height: 0; margin: 0; accent-color: var(--accent); }
+.choices label:has(:checked) { border-color: var(--accent); }
+aside p { margin-bottom: var(--space-8); }
+.mail { margin-top: var(--space-32); color: var(--muted); }
+.mail-link { color: var(--accent); }
+
+/* Legal outlines */
+.narrow h2 { margin-top: var(--space-64); }
+dl { margin: 0; }
+dl div { display: grid; gap: var(--space-4) var(--space-16); align-items: baseline; border-top: 1px solid var(--line); padding: var(--space-16) 0; }
+dt { font-size: var(--text-14); color: var(--muted); }
+dd { margin: 0; }
+
+/* Footer: quiet. */
+.site-foot { border-top: 1px solid var(--line); color: var(--muted); font-size: var(--text-14); }
+.site-foot .wrap { display: grid; gap: var(--space-32); padding-top: var(--space-48); padding-bottom: var(--space-48); }
+.site-foot img.logo { height: 32px; }
+.site-foot p { margin-bottom: var(--space-8); }
+.site-foot .links a { display: block; text-decoration: none; margin-bottom: var(--space-8); }
+.site-foot .links a:hover { color: var(--text); }
+/* The logo, very large and faint, as decoration at the foot of every page. */
+.wordmark { grid-column: 1 / -1; aspect-ratio: 900 / 225; background: var(--faint); mask: url(img/logo-wit.png) no-repeat center / contain; }
+
+@media (max-width: 520px) {
+  .logo img { height: 28px; }
+}
+/* Phones: the logo and the menu entries do not fit in one row. The button for the first talk stays on the row of the logo, at the
+   right; the other entries take their own row below it, spread out. */
+@media (max-width: 600px) {
+  .site-head nav { display: contents; }
+  .site-head .wrap { column-gap: var(--space-8); }
+  .site-head .wrap::after { content: ''; flex-basis: 100%; order: 2; }
+  .site-head nav a { order: 3; }
+  .site-head nav a.btn { order: 1; margin-left: auto; }
+}
+@media (min-width: 620px) {
+  form { grid-template-columns: 1fr 1fr; }
+  .wide { grid-column: 1 / -1; }
+  dl div { grid-template-columns: 220px 1fr; }
+}
+@media (min-width: 900px) {
+  h1 { font-size: var(--text-64); }
+  .statement { font-size: var(--text-40); line-height: 1.15; }
+  .section { padding-top: var(--space-128); }
+  main { padding-bottom: var(--space-128); }
+  .cols { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; }
+  .cols > div { border-top: 0; border-left: 1px solid var(--line); padding: 0 var(--space-32); }
+  .cols > div:first-child { border-left: 0; padding-left: 0; }
+  .contact { grid-template-columns: 2fr 1fr; gap: var(--space-128); }
+  .site-foot .wrap { grid-template-columns: 2fr 1fr 1fr; }
+  .story { grid-template-columns: 1fr 1fr; }
+  .drawing { padding: var(--space-24); }
+  .band { margin-top: var(--space-128); }
+  .band .wrap { padding-top: var(--space-128); padding-bottom: var(--space-128); }
+  .cover .wrap { padding-bottom: var(--space-96); }
+  .rights, .langs { grid-column: 1 / -1; }
+}
+
+/* Calm movement, only when the visitor allows motion. Without it, everything stands still and shows at once.
+   1. Text blocks fade in and rise 12 px, once, as they come into view. The class .motion comes from the script
+      in the page head; without the script nothing is hidden.
+   2. The hero, band and cover photos move a little slower than the page: each is 10% taller than its box and slides in it.
+      A browser without scroll-driven animation shows the still photo. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .motion main .wrap > * { transition: opacity .5s ease-out, translate .5s ease-out; }
+  .motion main .wrap > :not(.in) { opacity: 0; translate: 0 12px; }
+  /* 3. The cover and the hero photo settle in once: they start a little larger. */
+  .cover > .media, .hero > .media { animation: settle 1.8s ease-out both; }
+  /* 4. The mark of a question turns when its panel opens. */
+  .faq summary::after { transition: transform .2s; }
+  @supports (animation-timeline: view()) {
+    .hero .photo, .band .photo, .cover .photo { height: 110%; animation: drift linear both; animation-timeline: view(); }
+  }
+}
+@keyframes drift { from { translate: 0 -9%; } to { translate: 0 0; } }
+@keyframes settle { from { scale: 1.08; } to { scale: 1; } }
+
